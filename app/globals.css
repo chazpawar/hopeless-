@@ -9,12 +9,14 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #edeae6;
+  --tree: #fdfcfa;
+  --foreground: #293b3c;
   --font-app: "DepartureMono", "Departure Neon", "IBM Plex Mono", "Source Code Pro", Consolas, Menlo, monospace;
 }
 .dark{
   --background: #000000;
+  --tree: #2d3b3c;
   --foreground: #ffffff;
 
 }
@@ -47,12 +49,14 @@ html, body {
 }
 
 .theme-radial-reveal[data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #edeae6;
+  --tree: #fdfcfa;
+  --foreground: #293b3c;
 }
 
 .theme-radial-reveal[data-theme="dark"] {
   --background: #000000;
+  --tree: #2d3b3c;
   --foreground: #ffffff;
 }
 
@@ -231,7 +235,27 @@ html, body {
   }
 }
 
-::selection{
+.dark ::selection {
   background-color: #c084fc;
   color: #171717;
+}
+
+.pixel-maple {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: min(900px, 100vw);
+  height: min(clamp(360px, 56vh, 760px), 84.4vw);
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.pixel-grass {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  pointer-events: none;
+  image-rendering: pixelated;
 }

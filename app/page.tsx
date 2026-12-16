@@ -1,3 +1,4 @@
+import PixelMaple from "@/component/PixelMaple";
 import AboutHover from "@/component/AboutHover";
 import ConsoleAscii from "@/component/ConsoleAscii";
 import ThemeToggle from "@/component/ThemeToggle";
@@ -9,8 +10,9 @@ export default async function Home() {
   const catArt = await readFile(`${process.cwd()}/cat`, "utf8");
 
   return <div className="relative min-h-screen overflow-hidden">
+  <PixelMaple />
   <ConsoleAscii art={consoleArt} />
-  <div className="mx-auto flex max-w-xl flex-col gap-12 p-6 font-sans md:px-0 md:py-20 ">
+  <div className="relative mx-auto flex max-w-xl flex-col gap-12 p-6 font-sans md:px-0 md:py-20 ">
       <div className=" flex flex-col">
         <h1 className="w-fit text-xl leading-tight font-semibold">Chaitanya </h1>
         <p className="w-fit text-base opacity-50">Software Developer</p>
