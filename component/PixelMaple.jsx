@@ -552,6 +552,16 @@ function animateMaple(canvas, grassCanvas) {
       });
     }
 
+    // Prune the upright tip after generation so the seeded canopy keeps its shape.
+    const upperRightLimb = primaryNodes[3];
+    const pruned = new Set();
+    for (const branch of branches) {
+      if ((branch.parent === upperRightLimb && branch.attachU >= 0.86) || pruned.has(branch.parent)) {
+        pruned.add(branch);
+      }
+    }
+    const remainingBranches = branches.filter(branch => !pruned.has(branch));
+
     // Group geometry by depth plane (0 -> 1 -> 2) for atmospheric 3-plane rendering
     const planes = [
       { branches: [], grass: [] },
@@ -559,10 +569,15 @@ function animateMaple(canvas, grassCanvas) {
       { branches: [], grass: [] },
     ];
     // Branches already in topological depth order (0 -> 4); group by render plane while preserving order
-    for (const b of branches) planes[b.plane].branches.push(b);
+    for (const b of remainingBranches) planes[b.plane].branches.push(b);
     for (const g of grassBlades) planes[g.plane].grass.push(g);
 
-    return { branches, planes, sheddableLeaves, canopyLeaves };
+    return {
+      branches: remainingBranches,
+      planes,
+      sheddableLeaves,
+      canopyLeaves: canopyLeaves.filter(leaf => !pruned.has(leaf.branch)),
+    };
   }
 
   function resize() {

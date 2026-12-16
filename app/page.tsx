@@ -43,7 +43,7 @@ export default async function Home() {
     
   </div>
   <AboutHover cat={catArt} />
-  <div className="absolute bottom-2 right-10 z-0 font-sans leading-none font-bold opacity-70">
+  <div className="absolute bottom-2 right-10 z-10">
     <ThemeToggle />
   </div>
   </div>;
